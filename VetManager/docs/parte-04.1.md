@@ -1,0 +1,2 @@
+# Testes automatizados
+O módulo animalService.mjs é importado tanto pela interface quanto pelos testes unitários. Cada teste Playwright utiliza um contexto isolado de navegador. O armazenamento continua localStorage. Testes usam dados fictícios. Execute npm test para regras de negócio e npm run test:e2e para navegador. O workflow roda em push e pull request. O lockfile deve ser gerado na primeira instalação e registrado no Git. Não há testes de API ou banco nesta versão.
