@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {hashPassword,verifyPassword,allowed,newToken,tokenHash} from '../../backend/services/auth.mjs';
+test('hash com salt e verificação',async()=>{const a=await hashPassword('senha de teste'),b=await hashPassword('senha de teste');assert.notEqual(a,b);assert.ok(await verifyPassword('senha de teste',a));assert.equal(await verifyPassword('errada',a),false)});
+test('RBAC',()=>{assert.ok(allowed('vet','animais','POST'));assert.equal(allowed('vet','tutores','PUT'),false);assert.equal(allowed('recepcao','animais','DELETE'),false);assert.ok(allowed('admin','animais','DELETE'));assert.equal(allowed('unknown','animais','GET'),false)});
+test('token aleatório e hash',()=>{const a=newToken();assert.equal(a.length,64);assert.notEqual(a,newToken());assert.notEqual(a,tokenHash(a));assert.equal(tokenHash(a).length,64)});

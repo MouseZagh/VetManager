@@ -1,0 +1,20 @@
+import { describe, it, expect } from 'vitest';
+import * as s from '../../frontend/services/animalService.mjs';
+const rex = {id:1,nome:'Rex',especie:'Cachorro',tutor:'Carlos'};
+const luna = {id:2,nome:'Luna',especie:'Gato',tutor:'Ana'};
+describe('Animais', () => {
+    it('valida dados', () => expect(s.validarAnimal(rex)).toBe(true));
+    it('rejeita nome vazio', () => expect(s.validarAnimal({...rex,nome:' '})).toBe(false));
+    it('rejeita tutor vazio', () => expect(s.validarAnimal({...rex,tutor:''})).toBe(false));
+    it('rejeita espécie inválida', () => expect(s.validarAnimal({...rex,especie:'X'})).toBe(false));
+    it('cadastra sem alterar array original', () => {const a=[]; expect(s.cadastrarAnimal(a,rex)).toEqual([rex]); expect(a).toHaveLength(0);});
+    it('rejeita cadastro inválido', () => expect(() => s.cadastrarAnimal([],{...rex,nome:''})).toThrow());
+    it('rejeita ID duplicado', () => expect(() => s.cadastrarAnimal([rex],rex)).toThrow());
+    it('busca por ID', () => expect(s.buscarAnimal([rex,luna],2)).toEqual(luna));
+    it('retorna undefined para ID ausente', () => expect(s.buscarAnimal([rex],99)).toBeUndefined());
+    it('edita preservando ID', () => expect(s.editarAnimal([rex],1,{nome:'Max',id:9})).toEqual([{...rex,nome:'Max'}]));
+    it('rejeita edição inválida', () => expect(() => s.editarAnimal([rex],1,{tutor:''})).toThrow());
+    it('exclui apenas o animal escolhido', () => expect(s.excluirAnimal([rex,luna],1)).toEqual([luna]));
+    it('pesquisa por nome', () => expect(s.pesquisarAnimais([rex,luna],' REX ')).toEqual([rex]));
+    it('pesquisa por tutor', () => expect(s.pesquisarAnimais([rex,luna],'ana')).toEqual([luna]));
+});

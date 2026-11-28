@@ -1,0 +1,6 @@
+import {request} from './services/api.mjs';
+const $=id=>document.getElementById(id), fields=['nome','cpf','telefone','endereco'];let id=null;
+function reset(){id=null;$('formTutor').reset();$('salvar').textContent='Salvar';}
+function error(e){$('mensagem').textContent=e.message;}
+async function load(){const rows=await request('/tutores');$('tabela').replaceChildren();for(const t of rows){const row=$('tabela').insertRow();for(const f of fields)row.insertCell().textContent=t[f]??'';const cell=row.insertCell();for(const [label,fn] of [['Editar',()=>{id=t.id;for(const f of fields)$(f).value=t[f]??'';$('salvar').textContent='Atualizar';}],['Excluir',async()=>{if(confirm('Excluir tutor?'))try{await request('/tutores/'+t.id,'DELETE');reset();await load();}catch(e){error(e);}}]]){const b=document.createElement('button');b.textContent=label;b.className='btn btn-outline-secondary btn-sm me-2';b.onclick=fn;cell.append(b);}}}
+$('cancelar').onclick=reset;$('formTutor').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;try{await request('/tutores'+(id?'/'+id:''),id?'PUT':'POST',Object.fromEntries(fields.map(f=>[f,$(f).value])));reset();$('mensagem').textContent='Tutor salvo.';await load();}catch(e){error(e);}finally{$('salvar').disabled=false;}};load().catch(error);

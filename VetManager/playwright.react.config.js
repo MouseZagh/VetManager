@@ -1,0 +1,2 @@
+const {defineConfig}=require('@playwright/test');
+module.exports=defineConfig({testDir:'./tests/e2e-react',workers:1,use:{baseURL:'http://127.0.0.1:5173',browserName:'chromium'},webServer:[{command:'node backend/server.mjs',url:'http://127.0.0.1:5511/api/health',env:{PORT:'5511',DB_NAME:'vetmanager_test'},reuseExistingServer:false},{command:'npm run dev:react',url:'http://127.0.0.1:5173',env:{API_TARGET:'http://127.0.0.1:5511'},reuseExistingServer:false}]});

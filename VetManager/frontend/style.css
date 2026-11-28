@@ -1,0 +1,8 @@
+/* Identidade visual: o Bootstrap cuida dos componentes e do grid. */
+body { background: #f4f6f8; color: #24342e; }
+.app-layout { min-height: 100vh; }
+.sidebar { background: #193d34; color: white; }
+.sidebar .nav-link { color: #e0eee7; border-radius: .5rem; }
+.sidebar a.nav-link:hover, .sidebar .nav-link.active { background: #36785e; color: white; }
+.content { min-width: 0; }
+@media (min-width: 992px) { .sidebar { width: 230px; flex-shrink: 0; } }
